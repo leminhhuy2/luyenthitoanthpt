@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống Luyện thi Toán THPT - Lớp 11 & 12</title>
+
+  <!-- Nhúng KaTeX CSS qua CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+
+  <!-- Nhúng KaTeX JS & auto-render extension qua CDN -->
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Cấu hình auto-render nhận diện cả $...$ (inline) và $$...$$ (display) -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("toan_thpt_theme_v1");
+        document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Thanh đồng hồ đếm ngược dính cố định ở góc trên màn hình khi làm bài -->
+  <header id="sticky-timer-bar" class="sticky-timer-bar hidden" aria-live="polite">
+    <div class="timer-bar-inner">
+      <div class="timer-exam-info">
+        <span class="timer-badge">ĐANG LÀM BÀI</span>
+        <span id="timer-exam-title" class="timer-exam-title"></span>
+      </div>
+      <div class="timer-controls">
+        <div id="countdown-display" class="countdown-box">
+          <span class="countdown-label">Thời gian còn lại:</span>
+          <span id="countdown-clock" class="countdown-clock">00:00</span>
+        </div>
+        <button type="button" id="btn-theme-sticky" class="btn btn-secondary btn-sm theme-toggle-btn" title="Chuyển chế độ Sáng/Tối">☀️ Sáng</button>
+        <button type="button" id="btn-submit-top" class="btn btn-primary btn-sm">
+          Nộp bài
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="top-utility-bar">
+      <div id="sheet-sync-pill" class="sheet-sync-pill" title="Trạng thái đồng bộ kho đề từ Google Sheets">
+        <span id="sheet-sync-text">☁️ Đang kiểm tra kho đề Google Sheets...</span>
+        <button type="button" id="btn-sync-sheet" class="btn-sync-inline" title="Tải lại đề mới từ Google Sheets">🔄</button>
+      </div>
+      <button type="button" id="btn-open-history" class="btn btn-secondary btn-sm util-btn" aria-label="Xem lịch sử làm bài và sao lưu">
+        📊 Lịch sử &amp; Sao lưu <span id="history-count-badge" class="history-count-badge">0</span>
+      </button>
+      <button type="button" id="btn-theme-toggle" class="btn btn-secondary btn-sm theme-toggle-btn" aria-label="Chuyển chế độ giao diện">
+        ☀️ Chế độ Sáng
+      </button>
+    </div>
+    <!-- MÀN HÌNH 1: DANH SÁCH ĐỀ THI -->
+    <section id="view-home" class="view active">
+      <div class="hero-header">
+        <h1>Luyện thi Toán THPT — Lớp 11 &amp; 12</h1>
+        <p class="subtitle">
+          Tổng hợp đề chọn lọc Toán 11 các trường THPT TP.HCM và đề Toán 12 chuẩn format thi Tốt nghiệp THPT (90 phút).
+        </p>
+      </div>
+
+            <div id="exam-toolbar" class="exam-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Lọc theo khối lớp">
+          <button type="button" class="filter-tab active" data-grade="all">Tất cả</button>
+          <button type="button" class="filter-tab" data-grade="11">Toán 11 (Trường TP.HCM)</button>
+          <button type="button" class="filter-tab" data-grade="12">Toán 12 (Chuẩn THPT)</button>
+        </div>
+        <div class="search-box">
+          <input
+            type="search"
+            id="exam-search-input"
+            class="exam-search-input"
+            placeholder="Tìm theo tên trường, kỳ thi, chuyên đề..."
+            aria-label="Tìm kiếm đề thi"
+          />
+          <span id="exam-count-label" class="exam-count-label"></span>
+        </div>
+      </div>
+
+            <div id="shuffle-settings-bar" class="shuffle-settings-bar">
+        <div class="shuffle-title-group">
+          <span class="shuffle-icon">🎲</span>
+          <div>
+            <strong>Chế độ Trộn đề ngẫu nhiên (Thuật toán Fisher–Yates)</strong>
+            <span class="shuffle-sub">Đảo thứ tự câu hỏi và đáp án A/B/C/D mỗi lần làm lại để rèn tư duy thật, tránh học vẹt vị trí.</span>
+          </div>
+        </div>
+        <div class="shuffle-toggles">
+          <label class="toggle-chip">
+            <input type="checkbox" id="chk-shuffle-questions" />
+            <span>Trộn thứ tự câu hỏi</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="chk-shuffle-options" />
+            <span>Đảo đáp án A/B/C/D &amp; ý Đúng/Sai</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="exam-list" class="exam-grid">
+        <!-- Danh sách thẻ đề thi sẽ được render từ exams.js qua script.js -->
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 2: LÀM BÀI THI -->
+    <section id="view-exam" class="view hidden">
+      <div class="exam-layout">
+        <!-- Cột trái: Nội dung câu hỏi -->
+        <div class="exam-main-column">
+          <div class="exam-paper-header">
+            <h2 id="exam-title"></h2>
+            <p id="exam-description" class="exam-desc"></p>
+          </div>
+
+          <div id="questions-container">
+            <!-- Phần I, Phần II, Phần III được render vào đây -->
+          </div>
+
+          <div class="exam-footer-actions">
+            <button type="button" id="btn-back-home" class="btn btn-secondary">
+              Quay lại danh sách đề
+            </button>
+            <button type="button" id="btn-submit-exam" class="btn btn-primary">
+              Nộp bài thi
+            </button>
+          </div>
+        </div>
+
+        <!-- Cột phải: Bảng điều hướng câu hỏi -->
+        <aside class="exam-sidebar">
+          <div class="sidebar-card">
+            <h3>Danh sách câu hỏi</h3>
+            <p class="sidebar-hint">Nhấn vào số câu để di chuyển nhanh</p>
+            <div id="question-palette" class="palette-grid">
+              <!-- Các ô số câu hỏi được render vào đây -->
+            </div>
+            <div class="palette-legend">
+              <span class="legend-item"><i class="dot dot-answered"></i> Đã làm</span>
+              <span class="legend-item"><i class="dot dot-unanswered"></i> Chưa làm</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 3: KẾT QUẢ & LỜI GIẢI CHI TIẾT -->
+    <section id="view-result" class="view hidden">
+      <div class="result-summary-card">
+        <div class="result-header">
+          <div>
+            <span class="result-tag">KẾT QUẢ BÀI LÀM</span>
+            <h2 id="result-exam-title"></h2>
+          </div>
+          <div class="score-box">
+            <span class="score-label">Tổng điểm</span>
+            <strong id="result-total-score" class="score-value">0.00</strong>
+            <span class="score-scale">/ 10</span>
+          </div>
+        </div>
+
+        <div id="result-breakdown" class="breakdown-row">
+          <!-- Thống kê điểm từng phần -->
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="btn-retry-exam" class="btn btn-secondary">
+            Làm lại đề này
+          </button>
+          <button type="button" id="btn-home-from-result" class="btn btn-primary">
+            Chọn đề khác
+          </button>
+        </div>
+      </div>
+
+      <div id="result-solutions-container" class="solutions-list">
+        <!-- Chi tiết từng câu hỏi + trạng thái đúng/sai + khung lời giải chi tiết -->
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL LỊCH SỬ LÀM BÀI CHI TIẾT & SAO LƯU JSON -->
+  <div id="history-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="history-modal-title">📊 Lịch sử làm bài &amp; Sao lưu dữ liệu</h2>
+          <p class="modal-subtitle">Theo dõi điểm từng phần, thời gian làm bài, danh sách câu sai và xuất/nhập file JSON khi cập nhật bản mới.</p>
+        </div>
+        <button type="button" id="btn-close-history" class="btn btn-secondary btn-sm">✕ Đóng</button>
+      </div>
+
+      <div id="history-stats-overview" class="history-stats-overview"></div>
+
+      <div class="history-backup-bar">
+        <div class="backup-info">
+          <strong>Sao lưu &amp; Khôi phục tiến độ:</strong>
+          <span>Xuất file <code>.json</code> để giữ nguyên toàn bộ lịch sử khi bạn đổi máy hoặc giải nén thư mục mới.</span>
+        </div>
+        <div class="backup-actions">
+          <button type="button" id="btn-export-history" class="btn btn-primary btn-sm">⬇️ Xuất file JSON</button>
+          <label for="input-import-history" class="btn btn-secondary btn-sm import-label">⬆️ Nhập file JSON</label>
+          <input type="file" id="input-import-history" accept=".json,application/json" class="hidden" />
+          <button type="button" id="btn-clear-history" class="btn btn-secondary btn-sm danger-outline-btn">🗑️ Xóa lịch sử</button>
+        </div>
+      </div>
+
+      <div id="history-log-list" class="history-log-list"></div>
+    </div>
+  </div>
+
+  <!-- Tải dữ liệu trước, sau đó tải logic -->
+  <script src="exams.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
