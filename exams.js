@@ -1,175 +1,5 @@
 const EXAMS_DATA = [
   {
-    "id": "toan-11-gk1-thpt-a",
-    "grade": 11,
-    "school": "THPT A",
-    "examType": "Giữa kỳ 1",
-    "title": "Đề kiểm tra Giữa kỳ 1 - Trường THPT A",
-    "duration": 60,
-    "description": "Ôn tập Hàm số lượng giác, Phương trình lượng giác cơ bản, Dãy số và Cấp số cộng.",
-    "scoringConfig": {
-      "part1PointPerQuestion": 0.25,
-      "part2PointsMap": {
-        "0": 0,
-        "1": 0.1,
-        "2": 0.25,
-        "3": 0.5,
-        "4": 1.0
-      },
-      "part3PointPerQuestion": 0.5
-    },
-    "questions": {
-      "part1": [
-        {
-          "id": "thpt-a-p1-q1",
-          "content": "Tập xác định của hàm số $y = \\tan\\left(2x - \\frac{\\pi}{3}\\right)$ là:",
-          "options": [
-            "$D = \\mathbb{R} \\setminus \\left\\{\\frac{5\\pi}{12} + k\\pi, k \\in \\mathbb{Z}\\right\\}$",
-            "$D = \\mathbb{R} \\setminus \\left\\{\\frac{5\\pi}{12} + \\frac{k\\pi}{2}, k \\in \\mathbb{Z}\\right\\}$",
-            "$D = \\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{6} + \\frac{k\\pi}{2}, k \\in \\mathbb{Z}\\right\\}$",
-            "$D = \\mathbb{R} \\setminus \\left\\{\\frac{5\\pi}{6} + k\\pi, k \\in \\mathbb{Z}\\right\\}$"
-          ],
-          "correctIndex": 1,
-          "explanation": "Hàm số $\\tan u$ xác định khi $\\cos u \\neq 0 \\Leftrightarrow u \\neq \\frac{\\pi}{2} + k\\pi$ ($k \\in \\mathbb{Z}$).<br>Áp dụng với $u = 2x - \\frac{\\pi}{3}$: $2x - \\frac{\\pi}{3} \\neq \\frac{\\pi}{2} + k\\pi \\Leftrightarrow 2x \\neq \\frac{5\\pi}{6} + k\\pi \\Leftrightarrow x \\neq \\frac{5\\pi}{12} + \\frac{k\\pi}{2}$ ($k \\in \\mathbb{Z}$)."
-        },
-        {
-          "id": "thpt-a-p1-q2",
-          "content": "Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1 = -2$ và công sai $d = 3$. Giá trị của $u_{10}$ bằng:",
-          "options": [
-            "$25$",
-            "$28$",
-            "$-32$",
-            "$22$"
-          ],
-          "correctIndex": 0,
-          "explanation": "Công thức số hạng tổng quát của cấp số cộng là $u_n = u_1 + (n - 1)d$.<br>Thay $u_1 = -2$, $d = 3$ và $n = 10$, ta được: $u_{10} = -2 + (10 - 1) \\cdot 3 = -2 + 27 = 25$."
-        }
-      ],
-      "part2": [
-        {
-          "id": "thpt-a-p2-q1",
-          "content": "Cho phương trình lượng giác $\\sin\\left(x + \\frac{\\pi}{4}\\right) = \\frac{\\sqrt{2}}{2}$ (*). Xét tính đúng sai của các mệnh đề sau:",
-          "statements": [
-            {
-              "id": "a",
-              "text": "Phương trình (*) tương đương với $x + \\frac{\\pi}{4} = \\frac{\\pi}{4} + k2\\pi$ hoặc $x + \\frac{\\pi}{4} = \\frac{3\\pi}{4} + k2\\pi$ ($k \\in \\mathbb{Z}$).",
-              "isTrue": true
-            },
-            {
-              "id": "b",
-              "text": "Họ nghiệm của phương trình (*) là $x = k2\\pi$ và $x = \\frac{\\pi}{2} + k2\\pi$ ($k \\in \\mathbb{Z}$).",
-              "isTrue": true
-            },
-            {
-              "id": "c",
-              "text": "Trên khoảng $(0; \\pi)$, phương trình (*) có đúng $2$ nghiệm.",
-              "isTrue": false
-            },
-            {
-              "id": "d",
-              "text": "Tổng các nghiệm của phương trình (*) thuộc đoạn $[0; \\pi]$ bằng $\\frac{\\pi}{2}$.",
-              "isTrue": true
-            }
-          ],
-          "explanation": "a) Đúng: $\\sin u = \\sin \\frac{\\pi}{4} \\Leftrightarrow u = \\frac{\\pi}{4} + k2\\pi$ hoặc $u = \\pi - \\frac{\\pi}{4} + k2\\pi = \\frac{3\\pi}{4} + k2\\pi$.<br>b) Đúng: Trừ $\\frac{\\pi}{4}$ hai vế ta có $x = k2\\pi$ và $x = \\frac{\\pi}{2} + k2\\pi$ ($k \\in \\mathbb{Z}$).<br>c) Sai: Trên $(0; \\pi)$, chỉ có duy nhất nghiệm $x = \\frac{\\pi}{2}$.<br>d) Đúng: Các nghiệm trên $[0; \\pi]$ gồm $x = 0$ và $x = \\frac{\\pi}{2}$, tổng bằng $\\frac{\\pi}{2}$."
-        }
-      ],
-      "part3": [
-        {
-          "id": "thpt-a-p3-q1",
-          "content": "Một dãy số $(u_n)$ được xác định bởi $u_1 = 1$ và $u_{n+1} = u_n + 2n + 1$ với mọi $n \\ge 1$. Tính giá trị của $u_{15}$.",
-          "correctAnswer": "225",
-          "explanation": "Ta có $u_{15} - u_1 = 3 + 5 + \\dots + 29 = \\frac{(3 + 29) \\cdot 14}{2} = 224$.<br>Suy ra $u_{15} = 1 + 224 = 225$."
-        }
-      ]
-    }
-  },
-  {
-    "id": "toan-11-on-tap-luong-giac-day-so",
-    "grade": 11,
-    "school": "THPT B",
-    "examType": "Ôn tập",
-    "title": "Đề ôn tập Lượng giác & Dãy số - Trường B",
-    "duration": 45,
-    "description": "Đề luyện tập chuyên sâu về công thức lượng giác, cấp số nhân và dãy số tăng/giảm.",
-    "scoringConfig": {
-      "part1PointPerQuestion": 0.25,
-      "part2PointsMap": {
-        "0": 0,
-        "1": 0.1,
-        "2": 0.25,
-        "3": 0.5,
-        "4": 1.0
-      },
-      "part3PointPerQuestion": 0.5
-    },
-    "questions": {
-      "part1": [
-        {
-          "id": "truong-b-p1-q1",
-          "content": "Cho $\\sin \\alpha = \\frac{3}{5}$ với $\\frac{\\pi}{2} < \\alpha < \\pi$. Giá trị của $\\cos \\alpha$ là:",
-          "options": [
-            "$\\frac{4}{5}$",
-            "$-\\frac{4}{5}$",
-            "$\\frac{16}{25}$",
-            "$-\\frac{16}{25}$"
-          ],
-          "correctIndex": 1,
-          "explanation": "Ta có $\\cos^2 \\alpha = 1 - \\frac{9}{25} = \\frac{16}{25}$. Vì $\\frac{\\pi}{2} < \\alpha < \\pi$ nên $\\cos \\alpha = -\\frac{4}{5}$."
-        },
-        {
-          "id": "truong-b-p1-q2",
-          "content": "Cho cấp số nhân $(u_n)$ có $u_1 = 2$ và công bội $q = -3$. Số hạng thứ $4$ của cấp số nhân là:",
-          "options": [
-            "$-54$",
-            "$54$",
-            "$-18$",
-            "$18$"
-          ],
-          "correctIndex": 0,
-          "explanation": "Ta có $u_4 = u_1 \\cdot q^3 = 2 \\cdot (-3)^3 = -54$."
-        }
-      ],
-      "part2": [
-        {
-          "id": "truong-b-p2-q1",
-          "content": "Cho dãy số $(u_n)$ có số hạng tổng quát $u_n = \\frac{2n - 1}{n + 1}$ với $n \\in \\mathbb{N}^*$. Xét tính đúng sai của các nhận định sau:",
-          "statements": [
-            {
-              "id": "a",
-              "text": "Số hạng thứ $3$ của dãy số là $u_3 = \\frac{5}{4}$.",
-              "isTrue": true
-            },
-            {
-              "id": "b",
-              "text": "Hiệu $u_{n+1} - u_n = \\frac{3}{(n+2)(n+1)}$ với mọi $n \\ge 1$.",
-              "isTrue": true
-            },
-            {
-              "id": "c",
-              "text": "Dãy số $(u_n)$ là dãy số giảm.",
-              "isTrue": false
-            },
-            {
-              "id": "d",
-              "text": "Dãy số $(u_n)$ bị chặn trên bởi số $2$.",
-              "isTrue": true
-            }
-          ],
-          "explanation": "a) Đúng: $u_3 = \\frac{5}{4}$.<br>b) Đúng: $u_{n+1} - u_n = \\frac{3}{(n+2)(n+1)}$.<br>c) Sai: Hiệu dương nên $(u_n)$ là dãy số tăng.<br>d) Đúng: $u_n = 2 - \\frac{3}{n+1} < 2$."
-        }
-      ],
-      "part3": [
-        {
-          "id": "truong-b-p3-q1",
-          "content": "Biết $\\cos 2x = -\\frac{7}{25}$ và $\\frac{\\pi}{2} < 2x < \\pi$. Tính giá trị của biểu thức $P = 25\\cos x$.",
-          "correctAnswer": "15",
-          "explanation": "Từ $2\\cos^2 x - 1 = -\\frac{7}{25} \\Rightarrow \\cos^2 x = \\frac{9}{25}$. Vì $\\frac{\\pi}{4} < x < \\frac{\\pi}{2}$ nên $\\cos x = \\frac{3}{5} \\Rightarrow P = 15$."
-        }
-      ]
-    }
-  },
-  {
     "id": "toan-11-ck1-ntmk-tphcm-2025-2026",
     "grade": 11,
     "school": "THPT Nguyễn Thị Minh Khai (TP.HCM)",
@@ -186,7 +16,7 @@ const EXAMS_DATA = [
         "1": 0.1,
         "2": 0.25,
         "3": 0.5,
-        "4": 1.0
+        "4": 1
       },
       "part3PointPerQuestion": 0.5
     },
@@ -377,7 +207,7 @@ const EXAMS_DATA = [
         "1": 0.1,
         "2": 0.25,
         "3": 0.5,
-        "4": 1.0
+        "4": 1
       },
       "part3PointPerQuestion": 0.5
     },
@@ -695,7 +525,7 @@ const EXAMS_DATA = [
         "1": 0.1,
         "2": 0.25,
         "3": 0.5,
-        "4": 1.0
+        "4": 1
       },
       "part3PointPerQuestion": 0.5
     },
@@ -1013,7 +843,7 @@ const EXAMS_DATA = [
         "1": 0.1,
         "2": 0.25,
         "3": 0.5,
-        "4": 1.0
+        "4": 1
       },
       "part3PointPerQuestion": 0.5
     },
