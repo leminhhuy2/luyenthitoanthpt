@@ -2244,34 +2244,35 @@ window.WebluyenthiApp = {
     if (isStrictExamMode()) {
       wrong.push(`[Giám sát: Rời tab ${viol.tab} · Copy/DevTools ${viol.copy + viol.devtools}]`);
     }
-    // Ưu tiên gọi RPC chấm điểm phía server nếu đã chạy migration v4.2, nếu chưa thì lưu trực tiếp
+    // P0-1 (v4.8): Chấm điểm & lưu kết quả hoàn toàn qua RPC phía Server (bỏ nhánh ghi thẳng điểm từ trình duyệt)
+    const examMode = isStrictExamMode() ? "strict" : "practice";
     sb.rpc("grade_exam_attempt", {
       p_exam_id: ex.id,
       p_exam_title: ex.title || ex.id,
       p_grade: Number(ex.grade || 12),
       p_answers: App.state.userAnswers || {},
       p_time_spent_seconds: Number(payload.timeSpentSec || 0),
-      p_fallback_total: Number(gr.totalScore || 0),
-      p_fallback_p1: Number(ps.part1 || 0),
-      p_fallback_p2: Number(ps.part2 || 0),
-      p_fallback_p3: Number(ps.part3 || 0),
-      p_fallback_p4: Number(ps.part4 || 0),
+      p_exam_mode: examMode,
+      p_fallback_total: examMode === "strict" ? 0 : Number(gr.totalScore || 0),
+      p_fallback_p1: examMode === "strict" ? 0 : Number(ps.part1 || 0),
+      p_fallback_p2: examMode === "strict" ? 0 : Number(ps.part2 || 0),
+      p_fallback_p3: examMode === "strict" ? 0 : Number(ps.part3 || 0),
+      p_fallback_p4: examMode === "strict" ? 0 : Number(ps.part4 || 0),
       p_wrong_questions: wrong
     }).then((rpcRes) => {
       if (rpcRes && rpcRes.error) {
-        sb.from("exam_attempts").insert({
-          user_id: curUser.id,
-          exam_id: ex.id,
-          exam_title: ex.title || ex.id,
-          grade: Number(ex.grade || 12),
-          total_score: Number(gr.totalScore || 0),
-          part1_score: Number(ps.part1 || 0),
-          part2_score: Number(ps.part2 || 0),
-          part3_score: Number(ps.part3 || 0),
-          part4_score: Number(ps.part4 || 0),
-          time_spent_seconds: Number(payload.timeSpentSec || 0),
-          wrong_questions: wrong
-        }).then(() => {});
+        console.warn("[ServerGrading] Không thể lưu điểm lên máy chủ:", rpcRes.error.message || rpcRes.error);
+        return;
+      }
+      if (rpcRes && rpcRes.data && rpcRes.data.graded_on_server) {
+        const badgeHost = document.querySelector("#view-result .result-summary-card, #view-result .score-header");
+        if (badgeHost && !document.getElementById("wl-server-graded-badge")) {
+          const b = document.createElement("div");
+          b.id = "wl-server-graded-badge";
+          b.style.cssText = "margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:0.78rem;font-weight:600;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.35);";
+          b.textContent = "Đã chấm & xác thực điểm trên máy chủ: " + Number(rpcRes.data.total_score || 0).toFixed(2) + " / 10";
+          badgeHost.appendChild(b);
+        }
       }
     });
   }
@@ -2964,4 +2965,265 @@ window.WebluyenthiApp = {
   App.registerHook("afterRenderExam", onAfterRenderExam);
   App.registerHook("afterSubmitExam", syncAttemptToCloud);
   App.registerHook("afterRenderResult", onAfterRenderResult);
+})(window.WebluyenthiApp);
+
+
+// ================= WEBLUYENTHI v4.3: LEITNER BOX, CLASSROOM LINK, MOBILE DRAWER & TREND CHART =================
+(function (App) {
+  "use strict";
+  const LEITNER_KEY = "toan_thpt_leitner_box_v1";
+  const CLASS_KEY = "toan_thpt_student_class_v1";
+
+  function loadLeitner() {
+    try { return JSON.parse(localStorage.getItem(LEITNER_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function saveLeitner(data) {
+    try { localStorage.setItem(LEITNER_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function recordLeitnerFromSubmit(payload) {
+    if (!payload || !payload.exam || !payload.gradingResult || !payload.gradingResult.details) return;
+    const store = loadLeitner();
+    const ex = payload.exam, det = payload.gradingResult.details;
+    const allDetails = [...(det.part1 || []), ...(det.part2 || []), ...(det.part3 || [])];
+    allDetails.forEach((d) => {
+      if (!d || !d.questionId) return;
+      const cur = store[d.questionId];
+      if (d.status === "correct") {
+        if (cur) {
+          cur.box = Math.min(3, Number(cur.box || 1) + 1);
+          cur.lastReviewedAt = new Date().toISOString();
+          if (cur.box >= 3) delete store[d.questionId];
+        }
+      } else {
+        store[d.questionId] = {
+          questionId: d.questionId,
+          examId: ex.id,
+          examTitle: ex.title || ex.id,
+          box: 1,
+          wrongCount: Number((cur && cur.wrongCount) || 0) + 1,
+          lastWrongAt: new Date().toISOString()
+        };
+      }
+    });
+    saveLeitner(store);
+    updateLeitnerButton();
+  }
+
+  function updateLeitnerButton() {
+    const topBar = document.querySelector(".top-utility-bar");
+    if (!topBar) return;
+    const store = loadLeitner();
+    const count = Object.keys(store).length;
+    let btn = document.getElementById("wl-btn-leitner-v43");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "wl-btn-leitner-v43";
+      btn.className = "wl-pro-btn";
+      btn.addEventListener("click", openLeitnerModal);
+      const histBtn = document.getElementById("btn-open-history");
+      if (histBtn) topBar.insertBefore(btn, histBtn);
+      else topBar.appendChild(btn);
+    }
+    btn.innerHTML = `Ôn câu đã sai <span class="wl-leitner-badge">${count}</span>`;
+
+    // Nút mã lớp cho học sinh
+    let clsBtn = document.getElementById("wl-btn-class-code");
+    if (!clsBtn) {
+      clsBtn = document.createElement("button");
+      clsBtn.type = "button";
+      clsBtn.id = "wl-btn-class-code";
+      clsBtn.className = "wl-class-pill";
+      clsBtn.addEventListener("click", () => {
+        const cur = localStorage.getItem(CLASS_KEY) || "";
+        const next = prompt("Nhập mã lớp học của bạn (VD: 12A1, 11A3 — để trống nếu tự do):", cur);
+        if (next === null) return;
+        try { localStorage.setItem(CLASS_KEY, next.trim().toUpperCase()); } catch (e) {}
+        updateLeitnerButton();
+      });
+      const authWrap = document.getElementById("wl-auth-wrap");
+      if (authWrap) topBar.insertBefore(clsBtn, authWrap);
+      else topBar.appendChild(clsBtn);
+    }
+    const savedClass = localStorage.getItem(CLASS_KEY) || "";
+    clsBtn.textContent = savedClass ? `Lớp: ${savedClass}` : "Nhập mã lớp";
+  }
+
+  function openLeitnerModal() {
+    let bd = document.getElementById("wl-leitner-bd");
+    if (!bd) {
+      bd = document.createElement("div");
+      bd.id = "wl-leitner-bd";
+      bd.className = "wl-admin-backdrop hidden";
+      bd.innerHTML = `<div class="wl-admin-modal" style="max-width:760px"><div class="wl-admin-head"><div><h2 style="margin:0;font-size:1.1rem">Hộp ôn tập câu đã sai (Leitner Box)</h2><span style="font-size:0.8rem;color:var(--text-secondary)">Lặp lại ngắt quãng các câu từng làm sai — làm đúng 2 lần liên tiếp sẽ tự động tốt nghiệp khỏi hộp</span></div><button type="button" id="wl-l-close" class="btn btn-secondary btn-sm">Đóng</button></div><div id="wl-l-body" class="wl-admin-body"></div></div>`;
+      document.body.appendChild(bd);
+      document.getElementById("wl-l-close").addEventListener("click", () => bd.classList.add("hidden"));
+      bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.add("hidden"); });
+    }
+    const store = loadLeitner();
+    const items = Object.values(store);
+    const b1 = items.filter((x) => Number(x.box || 1) === 1);
+    const b2 = items.filter((x) => Number(x.box || 1) === 2);
+    const body = document.getElementById("wl-l-body");
+    body.innerHTML = `
+      <div class="wl-leitner-grid">
+        <div class="wl-leitner-card"><strong>Hộp 1 — Cần ôn ngay (${b1.length} câu)</strong><span>Các câu mới làm sai hoặc sai nhiều lần</span></div>
+        <div class="wl-leitner-card"><strong>Hộp 2 — Đang củng cố (${b2.length} câu)</strong><span>Đã làm đúng 1 lần, đúng thêm 1 lần nữa là thuộc</span></div>
+      </div>
+      ${items.length ? `<div style="margin-bottom:14px"><button type="button" id="wl-start-leitner-session" class="btn btn-primary">Luyện lại ngay ${Math.min(15, items.length)} câu trong hộp</button></div>` : `<p style="color:var(--text-secondary)">Chưa có câu sai nào trong hộp. Khi bạn làm đề và nộp bài, các câu chưa đúng sẽ tự động được lưu vào đây để ôn lại.</p>`}
+    `;
+    document.getElementById("wl-start-leitner-session")?.addEventListener("click", () => {
+      bd.classList.add("hidden");
+      startLeitnerPractice(items.slice(0, 15));
+    });
+    bd.classList.remove("hidden");
+  }
+
+  function startLeitnerPractice(items) {
+    const exams = App.getExams();
+    const p1 = [], p2 = [], p3 = [];
+    const wanted = new Set(items.map((x) => x.questionId));
+    exams.forEach((ex) => {
+      (ex.questions?.part1 || []).forEach((q) => { if (wanted.has(q.id)) p1.push(JSON.parse(JSON.stringify(q))); });
+      (ex.questions?.part2 || []).forEach((q) => { if (wanted.has(q.id)) p2.push(JSON.parse(JSON.stringify(q))); });
+      (ex.questions?.part3 || []).forEach((q) => { if (wanted.has(q.id)) p3.push(JSON.parse(JSON.stringify(q))); });
+    });
+    const tot = p1.length + p2.length + p3.length;
+    if (!tot) { alert("Không tìm thấy dữ liệu câu hỏi tương ứng trong kho hiện tại."); return; }
+    const custom = {
+      id: "leitner-review-session",
+      grade: 12,
+      school: "Ôn tập Leitner",
+      examType: "Ôn câu sai",
+      title: `Ôn tập câu từng làm sai (${tot} câu)`,
+      duration: Math.max(10, tot * 2),
+      description: "Làm đúng các câu trong hộp để đẩy sang hộp tiếp theo và xóa khỏi danh sách câu sai.",
+      scoringConfig: { part1PointPerQuestion: 0.25, part2PointsMap: { 0: 0, 1: 0.25, 2: 0.5, 3: 0.75, 4: 1.0 }, part3PointPerQuestion: 0.5 },
+      questions: { part1: p1, part2: p2, part3: p3, part4: [] }
+    };
+    stopTimer();
+    App.state.currentExam = custom;
+    App.state.userAnswers = { part1: {}, part2: {}, part3: {}, part4: {}, part4SelfScores: {} };
+    App.state.timeLeft = custom.duration * 60;
+    App.state.isSubmitted = false;
+    App.state.lastGradingResult = null;
+    App.switchView("exam");
+    renderExamSession(custom);
+    startTimer();
+  }
+
+  // Nút Copy link giao đề trực tiếp (dành cho Giáo viên / chia sẻ nhóm lớp)
+  function attachShareExamLinks() {
+    const cards = document.querySelectorAll("#exam-list .exam-card");
+    const exams = App.getExams();
+    cards.forEach((card) => {
+      const btn = card.querySelector(".btn-primary");
+      if (!btn || card.querySelector(".wl-share-exam-btn")) return;
+      const onclickStr = btn.getAttribute("onclick") || "";
+      const m = onclickStr.match(/startExam\('([^']+)'\)/);
+      if (!m) return;
+      const examId = m[1];
+      const shareBtn = document.createElement("button");
+      shareBtn.type = "button";
+      shareBtn.className = "wl-share-exam-btn";
+      shareBtn.textContent = "Copy link giao đề";
+      shareBtn.title = "Sao chép đường link để học sinh bấm vào là mở thẳng đề này ở Chế độ Đi thi";
+      shareBtn.addEventListener("click", () => {
+        const url = `${window.location.origin}${window.location.pathname}?exam=${encodeURIComponent(examId)}&mode=exam`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            shareBtn.textContent = "Đã sao chép link";
+            setTimeout(() => { shareBtn.textContent = "Copy link giao đề"; }, 2000);
+          });
+        } else {
+          prompt("Copy đường link giao đề:", url);
+        }
+      });
+      btn.parentNode.appendChild(shareBtn);
+    });
+  }
+
+  // Hỗ trợ mở thẳng đề từ đường link giao đề (?exam=...&mode=exam)
+  function checkDirectExamUrl() {
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const exId = q.get("exam");
+      const md = q.get("mode");
+      if (md === "exam" || md === "practice") {
+        localStorage.setItem("toan_thpt_study_mode_v1", md);
+      }
+      if (exId && !window.__wl_direct_opened) {
+        const found = App.getExams().find((e) => e.id === exId);
+        if (found) {
+          window.__wl_direct_opened = true;
+          App.startExam(exId);
+        }
+      }
+    } catch (e) {}
+  }
+
+  // Mobile Bottom Sheet Drawer cho bảng câu hỏi trên màn hình nhỏ
+  function ensureMobileFab() {
+    let fab = document.getElementById("wl-mobile-fab");
+    if (!fab) {
+      fab = document.createElement("button");
+      fab.type = "button";
+      fab.id = "wl-mobile-fab";
+      fab.className = "wl-mobile-fab";
+      fab.textContent = "Bảng câu hỏi";
+      fab.addEventListener("click", () => {
+        document.querySelector(".exam-sidebar")?.classList.toggle("wl-drawer-open");
+      });
+      document.body.appendChild(fab);
+    }
+  }
+
+  // Biểu đồ xu hướng điểm số SVG trong Modal Lịch sử làm bài
+  function injectHistoryTrendChart() {
+    const overview = document.getElementById("history-stats-overview");
+    if (!overview) return;
+    document.getElementById("wl-history-trend-box")?.remove();
+    let logs = [];
+    try { logs = JSON.parse(localStorage.getItem("toan_thpt_exam_detailed_logs_v1") || "[]") || []; } catch (e) {}
+    if (logs.length < 2) return;
+    const recent = logs.slice(0, 10).reverse();
+    const W = 540, H = 135, pad = 26;
+    const pts = recent.map((l, i) => {
+      const x = pad + (i * (W - pad * 2)) / Math.max(1, recent.length - 1);
+      const y = H - pad - (Math.max(0, Math.min(10, Number(l.totalScore || 0))) / 10) * (H - pad * 2);
+      return { x, y, s: Number(l.totalScore || 0).toFixed(1) };
+    });
+    const path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    const dots = pts.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#2563eb"/><text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" fill="currentColor" font-size="9.5" text-anchor="middle">${p.s}</text>`).join("");
+    const box = document.createElement("div");
+    box.id = "wl-history-trend-box";
+    box.className = "wl-trend-box";
+    box.innerHTML = `<div class="wl-trend-title">Xu hướng điểm số (${recent.length} lượt gần nhất)</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;max-height:145px;display:block"><line x1="${pad}" y1="${H - pad}" x2="${W - pad}" y2="${H - pad}" stroke="currentColor" opacity="0.2"/><path d="${path}" fill="none" stroke="#2563eb" stroke-width="2.2"/>${dots}</svg>`;
+    overview.parentNode.insertBefore(box, overview.nextSibling);
+  }
+
+  document.getElementById("btn-open-history")?.addEventListener("click", () => setTimeout(injectHistoryTrendChart, 40));
+
+  App.registerHook("afterRenderHome", () => {
+    document.body.classList.remove("wl-in-exam");
+    document.querySelector(".exam-sidebar")?.classList.remove("wl-drawer-open");
+    updateLeitnerButton();
+    attachShareExamLinks();
+    checkDirectExamUrl();
+  });
+  App.registerHook("afterRenderExam", () => {
+    document.body.classList.add("wl-in-exam");
+    ensureMobileFab();
+  });
+  App.registerHook("afterSubmitExam", recordLeitnerFromSubmit);
+  App.registerHook("afterRenderResult", () => {
+    document.body.classList.remove("wl-in-exam");
+    document.querySelector(".exam-sidebar")?.classList.remove("wl-drawer-open");
+    updateLeitnerButton();
+  });
+  document.addEventListener("DOMContentLoaded", () => {
+    updateLeitnerButton();
+    setTimeout(checkDirectExamUrl, 400);
+  });
 })(window.WebluyenthiApp);
