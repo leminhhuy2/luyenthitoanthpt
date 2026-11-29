@@ -1,4 +1,4 @@
-/* Auto-synced from Google Sheets (AppCode >= v4.2) — 31 patches */
+/* Auto-synced from Google Sheets (AppCode >= v4.2) — 35 patches */
 /* === patch-v4-2-keyboard-shortcuts-css (v4.2) — Giao diện thanh chỉ dẫn Phím tắt bàn phím làm bài nhanh (1-4 / A-D / J / K / F), viền đánh dấu câu đang chọn & thẻ Gợi ý công thức Toán theo ngữ cảnh câu hỏi (tự ẩn khi vào chế độ Đi thi) === */
 .wl-kbd-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 13px;margin:0 0 12px;border-radius:8px;background:var(--bg-elevated,#1f2229);border:1px solid var(--border,#272a33);font-size:.77rem;color:var(--text-secondary,#9ca3af)} .wl-kbd-key{display:inline-block;padding:1px 6px;margin:0 2px;border-radius:4px;background:var(--bg-card,#181a1f);border:1px solid var(--border-light,#343844);color:var(--text-primary,#f3f4f6);font-family:var(--font-mono,monospace);font-size:.73rem;font-weight:700} .question-card.wl-active-qcard{border-color:var(--primary,#2563eb)!important;box-shadow:0 0 0 2px rgba(37,99,235,.18)!important} .wl-ctx-fbtn{padding:4px 10px;border-radius:6px;font-size:.75rem;font-weight:600;background:transparent;color:var(--primary,#2563eb);border:1px solid rgba(37,99,235,.32);cursor:pointer;margin-left:6px} .wl-ctx-fbtn:hover{background:rgba(37,99,235,.1)} .wl-ctx-fbox{margin-top:8px;padding:10px 12px;border-radius:7px;background:rgba(37,99,235,.06);border-left:3px solid var(--primary,#2563eb);font-size:.82rem;color:var(--text-primary,#f3f4f6);line-height:1.55} body.wl-strict-exam-mode .wl-ctx-fbtn,body.wl-strict-exam-mode .wl-ctx-fbox{display:none!important}
 
@@ -71,3 +71,19 @@ body.wl-exam-mode-strict .wl-ctx-fbtn,body.wl-exam-mode-strict .wl-ctx-fbox,body
 .wl-ts-oxyz-btn{width:100%;background:transparent;border:1px solid var(--primary,#2563eb);color:var(--primary,#3b82f6);border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
 .wl-ts-oxyz-btn:hover{background:var(--primary,#2563eb);color:#fff}
 @media (max-width:959px){.wl-topic-sidebar{margin-bottom:16px}.wl-ts-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px}}
+
+/* === patch-v5-7-pace-focus-ntb11-css (v5.7) — Giao diện Chỉ báo nhịp độ làm bài (Pace Indicator), Chế độ Tập trung (Focus Mode) và thông báo nhắc mốc thời gian === */
+.wl-pace-pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(37,99,235,0.12);color:#60a5fa;border:1px solid rgba(59,130,246,0.3);white-space:nowrap}
+.wl-pace-pill.wl-pace-warn{background:rgba(217,119,6,0.15);color:#f59e0b;border-color:rgba(245,158,11,0.38)}
+.wl-pace-pill.wl-pace-done{background:rgba(16,185,129,0.14);color:#10b981;border-color:rgba(16,185,129,0.35)}
+.wl-focus-btn{white-space:nowrap}
+body.wl-focus-mode .top-utility-bar,body.wl-focus-mode footer{display:none!important}
+body.wl-focus-mode .exam-layout{max-width:960px;margin:0 auto}
+.wl-v57-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,0.38)}
+.wl-v57-toast.hidden{display:none}
+@media (max-width:768px){.wl-pace-pill{display:none}}
+
+/* === patch-v5-8-micro-sprint-nth12-css (v5.8) — Giao diện nút Chạy đà 10 phút (5 câu chọn lọc) trong cột bên trái và khung hình vẽ SVG Đề 09 Nguyễn Thượng Hiền === */
+.wl-ts-foot{display:flex;flex-direction:column;gap:7px}
+.wl-ts-sprint-btn{width:100%;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.38);color:#10b981;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.wl-ts-sprint-btn:hover{background:#10b981;color:#fff}
