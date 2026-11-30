@@ -1,4 +1,4 @@
-/* Auto-synced from Google Sheets (AppCode >= v4.2) — 35 patches */
+/* Auto-synced from Google Sheets (AppCode >= v4.2) — 37 patches */
 /* === patch-v4-2-keyboard-shortcuts-css (v4.2) — Giao diện thanh chỉ dẫn Phím tắt bàn phím làm bài nhanh (1-4 / A-D / J / K / F), viền đánh dấu câu đang chọn & thẻ Gợi ý công thức Toán theo ngữ cảnh câu hỏi (tự ẩn khi vào chế độ Đi thi) === */
 .wl-kbd-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 13px;margin:0 0 12px;border-radius:8px;background:var(--bg-elevated,#1f2229);border:1px solid var(--border,#272a33);font-size:.77rem;color:var(--text-secondary,#9ca3af)} .wl-kbd-key{display:inline-block;padding:1px 6px;margin:0 2px;border-radius:4px;background:var(--bg-card,#181a1f);border:1px solid var(--border-light,#343844);color:var(--text-primary,#f3f4f6);font-family:var(--font-mono,monospace);font-size:.73rem;font-weight:700} .question-card.wl-active-qcard{border-color:var(--primary,#2563eb)!important;box-shadow:0 0 0 2px rgba(37,99,235,.18)!important} .wl-ctx-fbtn{padding:4px 10px;border-radius:6px;font-size:.75rem;font-weight:600;background:transparent;color:var(--primary,#2563eb);border:1px solid rgba(37,99,235,.32);cursor:pointer;margin-left:6px} .wl-ctx-fbtn:hover{background:rgba(37,99,235,.1)} .wl-ctx-fbox{margin-top:8px;padding:10px 12px;border-radius:7px;background:rgba(37,99,235,.06);border-left:3px solid var(--primary,#2563eb);font-size:.82rem;color:var(--text-primary,#f3f4f6);line-height:1.55} body.wl-strict-exam-mode .wl-ctx-fbtn,body.wl-strict-exam-mode .wl-ctx-fbox{display:none!important}
 
@@ -87,3 +87,20 @@ body.wl-focus-mode .exam-layout{max-width:960px;margin:0 auto}
 .wl-ts-foot{display:flex;flex-direction:column;gap:7px}
 .wl-ts-sprint-btn{width:100%;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.38);color:#10b981;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
 .wl-ts-sprint-btn:hover{background:#10b981;color:#fff}
+
+/* === patch-v5-9-confidence-calibration-tt11-css (v5.9) — Giao diện thanh đánh dấu Độ tự tin (Chắc chắn / Phân vân) trên từng câu hỏi và bảng thống kê cảnh báo câu dính bẫy ở màn hình kết quả === */
+.wl-conf-bar{display:inline-flex;align-items:center;gap:6px;margin:4px 0 8px;font-size:11.5px;color:var(--text-muted,#9ca3af)}
+.wl-conf-lbl{font-weight:600}
+.wl-conf-btn{background:transparent;border:1px solid var(--border-color,#2b3547);color:var(--text-muted,#9ca3af);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s}
+.wl-conf-btn:hover{border-color:#60a5fa;color:var(--text-main,#f3f4f6)}
+.wl-conf-btn.active-sure{background:rgba(16,185,129,0.15);border-color:#10b981;color:#10b981}
+.wl-conf-btn.active-unsure{background:rgba(245,158,11,0.16);border-color:#f59e0b;color:#f59e0b}
+.wl-conf-summary{margin:14px 0;padding:12px 14px;border-radius:10px;background:var(--bg-card,#111827);border:1px solid var(--border-color,#1f2937)}
+.wl-conf-title{font-size:13px;font-weight:700;margin-bottom:8px;color:var(--text-main,#f3f4f6)}
+.wl-conf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+.wl-conf-cell{padding:8px 10px;border-radius:8px;background:rgba(148,163,184,0.06);border:1px solid var(--border-color,#1f2937);display:flex;flex-direction:column;gap:2px}
+.wl-conf-cell.wl-cc-danger{background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.35);color:#f87171}
+.wl-cc-num{font-size:16px;font-weight:800}
+.wl-cc-num.wl-cc-ok{color:#10b981}
+.wl-cc-txt{font-size:11.5px;color:var(--text-muted,#9ca3af)}
+.wl-conf-alert{margin-bottom:8px;padding:6px 10px;border-radius:7px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);color:#f87171;font-size:12px;font-weight:600}
