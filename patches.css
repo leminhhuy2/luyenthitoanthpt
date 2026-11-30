@@ -1,4 +1,4 @@
-/* Auto-synced from Google Sheets (AppCode >= v4.2) — 37 patches */
+/* Auto-synced from Google Sheets (AppCode >= v4.2) — 39 patches */
 /* === patch-v4-2-keyboard-shortcuts-css (v4.2) — Giao diện thanh chỉ dẫn Phím tắt bàn phím làm bài nhanh (1-4 / A-D / J / K / F), viền đánh dấu câu đang chọn & thẻ Gợi ý công thức Toán theo ngữ cảnh câu hỏi (tự ẩn khi vào chế độ Đi thi) === */
 .wl-kbd-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 13px;margin:0 0 12px;border-radius:8px;background:var(--bg-elevated,#1f2229);border:1px solid var(--border,#272a33);font-size:.77rem;color:var(--text-secondary,#9ca3af)} .wl-kbd-key{display:inline-block;padding:1px 6px;margin:0 2px;border-radius:4px;background:var(--bg-card,#181a1f);border:1px solid var(--border-light,#343844);color:var(--text-primary,#f3f4f6);font-family:var(--font-mono,monospace);font-size:.73rem;font-weight:700} .question-card.wl-active-qcard{border-color:var(--primary,#2563eb)!important;box-shadow:0 0 0 2px rgba(37,99,235,.18)!important} .wl-ctx-fbtn{padding:4px 10px;border-radius:6px;font-size:.75rem;font-weight:600;background:transparent;color:var(--primary,#2563eb);border:1px solid rgba(37,99,235,.32);cursor:pointer;margin-left:6px} .wl-ctx-fbtn:hover{background:rgba(37,99,235,.1)} .wl-ctx-fbox{margin-top:8px;padding:10px 12px;border-radius:7px;background:rgba(37,99,235,.06);border-left:3px solid var(--primary,#2563eb);font-size:.82rem;color:var(--text-primary,#f3f4f6);line-height:1.55} body.wl-strict-exam-mode .wl-ctx-fbtn,body.wl-strict-exam-mode .wl-ctx-fbox{display:none!important}
 
@@ -104,3 +104,14 @@ body.wl-focus-mode .exam-layout{max-width:960px;margin:0 auto}
 .wl-cc-num.wl-cc-ok{color:#10b981}
 .wl-cc-txt{font-size:11.5px;color:var(--text-muted,#9ca3af)}
 .wl-conf-alert{margin-bottom:8px;padding:6px 10px;border-radius:7px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);color:#f87171;font-size:12px;font-weight:600}
+
+/* === patch-v6-0-prereq-step-lhp12-css (v6.0) — Giao diện Thẻ kiến thức gốc cần nắm (Prerequisite Chip) mở thẳng Sổ tay và nút Che bớt lời giải để tự suy nghĩ từng bước === */
+.wl-prereq-bar{margin-top:10px;padding-top:9px;border-top:1px dashed var(--border-color,#2b3547);display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:12px}
+.wl-prereq-lbl{color:var(--text-muted,#9ca3af);font-weight:600}
+.wl-prereq-chip{background:rgba(37,99,235,0.12);border:1px solid rgba(59,130,246,0.35);color:#60a5fa;border-radius:7px;padding:3px 9px;font-size:11.5px;font-weight:600;cursor:pointer;transition:all .15s}
+.wl-prereq-chip:hover{background:#2563eb;color:#fff}
+.wl-step-toggle{display:inline-block;margin-bottom:8px;background:transparent;border:1px solid var(--border-color,#2b3547);color:var(--text-muted,#9ca3af);border-radius:6px;padding:3px 9px;font-size:11.5px;font-weight:600;cursor:pointer}
+.wl-step-toggle:hover{border-color:#60a5fa;color:var(--text-main,#f3f4f6)}
+.wl-step-masked{position:relative}
+.wl-step-masked>*:not(.wl-step-toggle):not(.wl-v55-fig){filter:blur(4px);user-select:none;transition:filter .2s}
+.wl-step-masked:hover>*:not(.wl-step-toggle):not(.wl-v55-fig){filter:blur(1.5px)}
