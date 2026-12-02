@@ -1,4 +1,4 @@
-/* Auto-synced from Google Sheets (AppCode >= v4.2) — 49 patches */
+/* Auto-synced from Google Sheets (AppCode >= v4.2) — 53 patches */
 /* === patch-v4-2-keyboard-shortcuts-js (v4.2) — Hệ thống Phím tắt bàn phím làm bài nhanh (1-4 hoặc A-D chọn đáp án, J/K chuyển câu kế/trước, F cắm cờ phân vân), Gợi ý công thức Toán thông minh theo ngữ cảnh câu hỏi (chế độ Luyện tập) & Hình vẽ SVG cho đề Trung học Thực hành ĐHSP === */
 try {
 (function(App){ if(!App||window.__wl_patch_v42_loaded)return; window.__wl_patch_v42_loaded=true; var SVGS={ "thsp11-p1-11":'<div style="margin:10px 0;text-align:center"><svg class="geo-svg" viewBox="0 0 240 175" width="225" height="165"><line x1="120" y1="18" x2="42" y2="138" stroke="currentColor" stroke-width="1.6"/><line x1="120" y1="18" x2="112" y2="162" stroke="currentColor" stroke-width="1.6"/><line x1="120" y1="18" x2="198" y2="134" stroke="currentColor" stroke-width="1.6"/><line x1="42" y1="138" x2="112" y2="162" stroke="currentColor" stroke-width="1.6"/><line x1="112" y1="162" x2="198" y2="134" stroke="currentColor" stroke-width="1.6"/><line x1="42" y1="138" x2="198" y2="134" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4,4"/><line x1="159" y1="76" x2="155" y2="148" stroke="#10b981" stroke-width="2"/><circle cx="159" cy="76" r="3" fill="#10b981"/><circle cx="155" cy="148" r="3" fill="#10b981"/><text x="116" y="13" fill="currentColor" font-size="11" font-weight="bold">A</text><text x="28" y="142" fill="currentColor" font-size="11">B</text><text x="108" y="174" fill="currentColor" font-size="11">D</text><text x="204" y="138" fill="currentColor" font-size="11">C</text><text x="166" y="75" fill="#10b981" font-size="11" font-weight="bold">I</text><text x="160" y="160" fill="#10b981" font-size="11" font-weight="bold">J</text></svg></div>', "thsp11-p2-2":'<div style="margin:10px 0;text-align:center"><svg class="geo-svg" viewBox="0 0 280 185" width="265" height="175"><line x1="60" y1="18" x2="220" y2="18" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4,3"/><line x1="135" y1="18" x2="36" y2="128" stroke="currentColor" stroke-width="1.6"/><line x1="135" y1="18" x2="234" y2="128" stroke="currentColor" stroke-width="1.6"/><line x1="135" y1="18" x2="88" y2="165" stroke="currentColor" stroke-width="1.6"/><line x1="135" y1="18" x2="186" y2="165" stroke="currentColor" stroke-width="1.6"/><line x1="36" y1="128" x2="234" y2="128" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4,4"/><line x1="36" y1="128" x2="88" y2="165" stroke="currentColor" stroke-width="1.6"/><line x1="88" y1="165" x2="186" y2="165" stroke="currentColor" stroke-width="1.6"/><line x1="186" y1="165" x2="234" y2="128" stroke="currentColor" stroke-width="1.6"/><line x1="36" y1="128" x2="186" y2="165" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3,3"/><line x1="234" y1="128" x2="88" y2="165" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3,3"/><text x="131" y="13" fill="currentColor" font-size="11" font-weight="bold">S</text><text x="24" y="132" fill="currentColor" font-size="11">A</text><text x="238" y="132" fill="currentColor" font-size="11">B</text><text x="190" y="172" fill="currentColor" font-size="11">C</text><text x="76" y="172" fill="currentColor" font-size="11">D</text></svg></div>' }; function injectSvgs(){ var exs=App.getExams?App.getExams():[]; exs.forEach(function(ex){ if(!ex||!ex.questions)return; ["part1","part2","part3","part4"].forEach(function(p){ (ex.questions[p]||[]).forEach(function(q){ if(q&&SVGS[q.id]&&q.content.indexOf("geo-svg")===-1)q.content+=SVGS[q.id]; }); }); }); } injectSvgs(); var HINT_RULES=[ {re:/radian|góc lượng giác|tia đầu|tia cuối/i,t:"Đổi độ sang radian & Góc lượng giác",f:"$\\alpha\\text{ (rad)} = \\dfrac{\\pi}{180}\\cdot a^\\circ$; các góc cùng tia đầu & tia cuối: $\\alpha + k2\\pi$ ($k \\in \\mathbb{Z}$)."}, {re:/\\sin|\\cos|\\tan|\\cot|lượng giác/i,t:"Hàm số & Phương trình lượng giác",f:"$\\sin u = \\sin\\alpha \\Leftrightarrow u = \\alpha + k2\\pi$ hoặc $u = \\pi - \\alpha + k2\\pi$; $\\cos u = \\cos\\alpha \\Leftrightarrow u = \\pm\\alpha + k2\\pi$."}, {re:/\\lim|\blim\b|giới hạn|liên tục/i,t:"Giới hạn & Hàm số liên tục",f:"Khử dạng $\\frac{0}{0}$ bằng phân tích nhân tử hoặc nhân liên hợp $\\sqrt{A}-B = \\frac{A-B^2}{\\sqrt{A}+B}$. Liên tục tại $x_0 \\Leftrightarrow \\lim_{x\\to x_0}f(x) = f(x_0)$."}, {re:/lôgarit|\\log|log_|phương trình mũ|bất phương trình mũ|e\^\{|3\^\{|2\^\{/i,t:"Công thức Mũ & Lôgarit",f:"$a^{\\log_a b} = b$; $\\log_a(bc) = \\log_a b + \\log_a c$. Nhớ ĐKXĐ $u > 0$ và đổi chiều BPT khi cơ số $0 < a < 1$."}, {re:/cấp số cộng|hàng ghế|khán đài|rạp hát/i,t:"Công thức Cấp số cộng",f:"Số hạng tổng quát: $u_n = u_1 + (n-1)d$. Tổng $n$ số hạng đầu: $S_n = \\dfrac{n}{2}[2u_1 + (n-1)d]$."}, {re:/cấp số nhân|nảy lên|lùi vô hạn|vi khuẩn/i,t:"Cấp số nhân & Tổng lùi vô hạn",f:"$u_n = u_1\\cdot q^{n-1}$; $S_n = u_1\\dfrac{1-q^n}{1-q}$. Tổng CSN lùi vô hạn ($|q|<1$): $S = \\dfrac{u_1}{1-q}$."}, {re:/dãy số|u_\{n\+1\}|u_n/i,t:"Công thức Dãy số",f:"Xét hiệu $u_{n+1} - u_n$ (hoặc tỉ số $\\frac{u_{n+1}}{u_n}$ với $u_n > 0$) để kiểm tra tính tăng, giảm và tìm số hạng tổng quát."}, {re:/ghép nhóm|trung vị|tứ phân vị|mốt|phương sai|độ lệch chuẩn/i,t:"Số đặc trưng mẫu số liệu ghép nhóm",f:"Trung vị: $M_e = u_m + \\dfrac{\\frac{N}{2} - C}{n_m}(u_{m+1}-u_m)$. Mốt: $M_o = u_m + \\dfrac{n_m-n_{m-1}}{(n_m-n_{m-1})+(n_m-n_{m+1})}(u_{m+1}-u_m)$."}, {re:/nguyên hàm|tích phân|\\int|tròn xoay|diện tích hình phẳng|quãng đường|vận tốc/i,t:"Nguyên hàm & Ứng dụng Tích phân",f:"$\\int_a^b f(x)\\,\\mathrm{d}x = F(b)-F(a)$; Diện tích: $S = \\int_a^b |f(x)-g(x)|\\,\\mathrm{d}x$; Thể tích tròn xoay quanh $Ox$: $V = \\pi\\int_a^b [f(x)]^2\\,\\mathrm{d}x$."}, {re:/Oxyz|mặt cầu|mặt phẳng|vectơ|pháp tuyến|lực căng/i,t:"Hình học tọa độ Oxyz",f:"$d(M,(P)) = \\dfrac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}}$; Bán kính đường tròn giao tuyến mặt cầu: $r = \\sqrt{R^2 - d^2}$."}, {re:/hình chóp|tứ diện|lăng trụ|chóp cụt|hình trụ|giao tuyến|song song|thiết diện|thể tích/i,t:"Hình học không gian & Thể tích",f:"Khối chóp: $V = \\frac{1}{3}Bh$; Lăng trụ: $V = Bh$; Chóp cụt: $V = \\frac{h}{3}(B_1+B_2+\\sqrt{B_1B_2})$. Hai mặt phẳng chứa hai đường song song thì giao tuyến song song với chúng."}, {re:/tiệm cận|cực trị|cực đại|cực tiểu|đồng biến|nghịch biến|đạo hàm|lợi nhuận|chi phí|giá trị lớn nhất|giá trị nhỏ nhất/i,t:"Đạo hàm, Cực trị & Tiệm cận",f:"Hàm đồng biến khi $y' \\ge 0$. Tìm cực trị / tối ưu: giải $f'(x) = 0$ trên miền xác định và lập bảng biến thiên."}, {re:/xác suất|biến cố|ngẫu nhiên|tổ hợp|đa giác|chọn.*cách|bao nhiêu cách/i,t:"Tổ hợp & Xác suất",f:"Toàn phần: $P(B)=P(A)P(B|A)+P(\\bar{A})P(B|\\bar{A})$; Bayes: $P(A|B)=\\dfrac{P(A)P(B|A)}{P(B)}$; Tổ hợp: $C_n^k = \\dfrac{n!}{k!(n-k)!}$."} ]; function matchFormulaHint(content){ var s=String(content||""); for(var i=0;i<HINT_RULES.length;i++){ if(HINT_RULES[i].re.test(s))return HINT_RULES[i]; } return null; } var curIdx=0; function getExamCards(){ return Array.prototype.slice.call(document.querySelectorAll("#questions-container .question-card")); } function setActiveCard(idx,doScroll){ var cards=getExamCards(); if(!cards.length)return; curIdx=Math.max(0,Math.min(cards.length-1,idx)); cards.forEach(function(c,i){c.classList.toggle("wl-active-qcard",i===curIdx);}); if(doScroll&&cards[curIdx])cards[curIdx].scrollIntoView({behavior:"smooth",block:"center"}); } function setupExamShortcutsAndHints(payload){ injectSvgs(); var cont=(payload&&payload.containerEl)||document.getElementById("questions-container"); if(!cont)return; if(!document.getElementById("wl-kbd-guide")){ var kb=document.createElement("div"); kb.id="wl-kbd-guide"; kb.className="wl-kbd-bar"; kb.innerHTML='<span>Phím tắt làm bài nhanh: <span class="wl-kbd-key">1</span>–<span class="wl-kbd-key">4</span> hoặc <span class="wl-kbd-key">A</span>–<span class="wl-kbd-key">D</span> chọn đáp án · <span class="wl-kbd-key">J</span>/<span class="wl-kbd-key">K</span> câu kế/trước · <span class="wl-kbd-key">F</span> đánh dấu</span><span>Nhấn vào câu hỏi để chọn nhanh</span>'; cont.parentNode.insertBefore(kb,cont); } var cards=getExamCards(); cards.forEach(function(card,idx){ card.addEventListener("click",function(){setActiveCard(idx,false);}); var instBar=card.querySelector(".wl-inst-bar"); var solBox=card.querySelector(".solution-box"); var qText=(card.querySelector(".question-content")||{}).innerHTML||""; var matchedHint=matchFormulaHint(qText); if(!card.querySelector(".wl-ctx-fbtn")&&solBox&&matchedHint){ var fBtn=document.createElement("button"); fBtn.type="button"; fBtn.className="wl-ctx-fbtn"; fBtn.textContent="Công thức gợi ý"; fBtn.addEventListener("click",function(ev){ ev.stopPropagation(); var old=card.querySelector(".wl-ctx-fbox"); if(old){old.remove();return;} var fb=document.createElement("div"); fb.className="wl-ctx-fbox"; fb.innerHTML='<div style="font-weight:700;color:var(--primary,#2563eb);margin-bottom:3px">'+matchedHint.t+'</div><div>'+matchedHint.f+'</div>'; card.insertBefore(fb,solBox); if(App.renderLatex)App.renderLatex(fb); }); if(instBar)instBar.appendChild(fBtn); else{ var wrap=document.createElement("div"); wrap.className="wl-inst-bar"; wrap.appendChild(fBtn); card.insertBefore(wrap,solBox); } } }); setActiveCard(0,false); } document.addEventListener("keydown",function(e){ if(!App.state||App.state.currentView!=="exam"||App.state.isSubmitted)return; var tag=(e.target&&e.target.tagName)||""; if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||e.ctrlKey||e.altKey||e.metaKey)return; var cards=getExamCards(); if(!cards.length)return; var k=String(e.key||"").toUpperCase(); if(k==="J"){e.preventDefault();setActiveCard(curIdx+1,true);return;} if(k==="K"){e.preventDefault();setActiveCard(curIdx-1,true);return;} var active=cards[curIdx]||cards[0]; if(!active)return; if(k==="F"){ var fl=active.querySelector(".flag-btn, .wl-flag-btn"); if(fl){e.preventDefault();fl.click();} return; } var optMap={"1":0,"2":1,"3":2,"4":3,"A":0,"B":1,"C":2,"D":3}; if(Object.prototype.hasOwnProperty.call(optMap,k)){ var radios=active.querySelectorAll('.options-grid input[type="radio"]'); var r=radios[optMap[k]]; if(r){ e.preventDefault(); r.checked=true; r.dispatchEvent(new Event("change",{bubbles:true})); } } }); App.registerHook("afterRenderHome",injectSvgs); App.registerHook("afterRenderExam",function(p){setTimeout(function(){setupExamShortcutsAndHints(p);},50);}); App.registerHook("afterRenderResult",injectSvgs); })(window.WebluyenthiApp);
@@ -1423,3 +1423,286 @@ document.addEventListener("DOMContentLoaded",function(){setTimeout(injectOxyzHcm
 if(document.readyState!=="loading"){setTimeout(injectOxyzHcmueButton,230);}
 })(window.WebluyenthiApp);
 } catch (wlErr) { console.warn("[Webluyenthi Patch Error: patch-v6-5-oxyz-hcmue-firsthint-js]", wlErr); }
+
+/* === patch-v6-6-passage-weightbd-pdl11-js (v6.6) — Chế độ Luyện cụm Ngữ cảnh & Toán thực tế (10 câu) ở cột trái, Bảng phân rã điểm theo trọng số từng phần (cảnh báo điểm rơi bậc thang Phần II) và hình vẽ SVG Đề Toán 11 THPT Phan Đăng Lưu & Hùng Vương === */
+try {
+(function(App){
+if(!App||window.__wl_patch_v66_loaded)return;
+window.__wl_patch_v66_loaded=true;
+
+function shuffleArr(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+
+function getLeitnerMap(){try{return JSON.parse(localStorage.getItem("toan_thpt_leitner_v1")||"{}")||{};}catch(e){return {};}}
+
+function startPassageModelingDrill(){
+  var exams=App.getExams()||[],leitner=getLeitnerMap();
+  var modelRe=/ngữ cảnh|radar|uav|chi tiết máy|vi khuẩn|logistic|dược chất|cứu hộ|lãi suất|khán đài|radio|động cơ|châu chấu|nút chai|dao động|vận tốc|quãng đường|phế phẩm|thẩm định/i;
+  var p1=[],p2=[],p3=[];
+  exams.forEach(function(ex){
+    if(!ex||!ex.questions||String(ex.id||"").indexOf("passage-drill-")===0||String(ex.id||"").indexOf("oxyz-hcmue-")===0||String(ex.id||"").indexOf("sa-sprint-")===0||String(ex.id||"").indexOf("tf-drill-")===0||String(ex.id||"").indexOf("sprint-")===0||String(ex.id||"").indexOf("topic-practice-")===0)return;
+    var tag=' <span class="wl-q-src">['+(ex.school||("Toán "+ex.grade))+']</span>';
+    [["part1",p1],["part2",p2],["part3",p3]].forEach(function(pair){
+      var pk=pair[0],arr=pair[1];
+      (ex.questions[pk]||[]).forEach(function(q){
+        var txt=String(q.content||"")+" "+String(q.explanation||"");
+        if(!modelRe.test(txt))return;
+        var c=JSON.parse(JSON.stringify(q));
+        if(String(c.content||"").indexOf("wl-q-src")===-1)c.content=String(c.content||"")+tag;
+        var lRec=leitner[(ex.id||"")+"__"+(q.id||"")]||leitner[q.id];
+        var isPassage=String(q.content||"").indexOf("Ngữ cảnh")!==-1||String(q.id||"").indexOf("-p1-26")!==-1||String(q.id||"").indexOf("-p1-27")!==-1||String(q.id||"").indexOf("-p1-28")!==-1||String(q.id||"").indexOf("-p1-29")!==-1||String(q.id||"").indexOf("-p1-30")!==-1;
+        c.__prio=(lRec&&(Number(lRec.box||1)<=1||Number(lRec.wrongCount||0)>0))?2:(isPassage?1:0);
+        arr.push(c);
+      });
+    });
+  });
+
+  function pickTop(arr,n){
+    var g2=shuffleArr(arr.filter(function(x){return x.__prio===2;}));
+    var g1=shuffleArr(arr.filter(function(x){return x.__prio===1;}));
+    var g0=shuffleArr(arr.filter(function(x){return x.__prio===0;}));
+    return g2.concat(g1,g0).slice(0,n).map(function(x){delete x.__prio;return x;});
+  }
+
+  var c1=pickTop(p1,5),c2=pickTop(p2,2),c3=pickTop(p3,3);
+  var tot=c1.length+c2.length+c3.length;
+  if(!tot)return;
+
+  var custom={
+    id:"passage-drill-modeling",
+    grade:12,
+    school:"Chuyên đề Ngữ cảnh & Thực tế",
+    examType:"Đọc hiểu & Mô hình hóa",
+    title:"Luyện cụm Ngữ cảnh & Toán thực tế ("+tot+" câu • 20 phút)",
+    duration:20,
+    description:"Tuyển chọn 5 câu Trắc nghiệm ngữ cảnh + 2 câu Đúng/Sai + 3 câu Trả lời ngắn mô hình hóa thực tế (ưu tiên cụm câu đọc hiểu ĐGNL HCMUE và câu từng làm sai).",
+    scoringConfig:{
+      part1PointPerQuestion:0.5,
+      part2PointsMap:{0:0,1:0.25,2:0.5,3:0.75,4:1.25},
+      part3PointPerQuestion:1.0
+    },
+    questions:{part1:c1,part2:c2,part3:c3,part4:[]}
+  };
+  try{localStorage.setItem("toan_thpt_study_mode_v1","practice");}catch(e){}
+  for(var k=exams.length-1;k>=0;k--){if(exams[k]&&exams[k].id==="passage-drill-modeling")exams.splice(k,1);}
+  exams.push(custom);
+  try{App.startExam(custom.id);}
+  finally{for(var m=exams.length-1;m>=0;m--){if(exams[m]&&exams[m].id===custom.id)exams.splice(m,1);}}
+}
+
+function injectPassageDrillButton(){
+  var foot=document.querySelector("#wl-topic-sidebar .wl-ts-foot");
+  if(!foot||document.getElementById("wl-ts-passage-btn"))return;
+  var btn=document.createElement("button");
+  btn.type="button";
+  btn.id="wl-ts-passage-btn";
+  btn.className="wl-ts-passage-btn";
+  btn.textContent="Luyện Ngữ cảnh & Thực tế (10 câu)";
+  btn.title="Rút 10 câu đọc hiểu ngữ cảnh HCMUE & mô hình hóa thực tế (5 TN + 2 Đ/S + 3 TLN)";
+  btn.addEventListener("click",startPassageModelingDrill);
+  foot.insertBefore(btn,foot.firstChild);
+}
+
+function injectWeightedScoreBreakdown(){
+  var resView=document.getElementById("view-result");
+  if(!resView||resView.classList.contains("hidden")||document.getElementById("wl-weight-bd-card"))return;
+  var ex=App.state&&App.state.currentExam;
+  var lastRes=App.state&&App.state.lastResult;
+  if(!ex||!ex.questions||!lastRes||!lastRes.partScores)return;
+
+  var isHcmue=String(ex.id||"").indexOf("hcmue")!==-1||String(ex.examType||"").indexOf("HCMUE")!==-1||String(ex.school||"").indexOf("HCMUE")!==-1;
+  var ps=lastRes.partScores;
+  var rows=[];
+  var p1Max=((ex.questions.part1||[]).length)*(ex.scoringConfig&&ex.scoringConfig.part1PointPerQuestion||0.25);
+  var p2Max=((ex.questions.part2||[]).length)*1.0;
+  var p3Max=((ex.questions.part3||[]).length)*(ex.scoringConfig&&ex.scoringConfig.part3PointPerQuestion||0.5);
+  var p4Max=0;
+  (ex.questions.part4||[]).forEach(function(q){p4Max+=Number(q.maxPoints||1);});
+
+  if(p1Max>0)rows.push({label:"Phần I • Trắc nghiệm 4 lựa chọn",got:Number(ps.part1||0),max:p1Max,color:"#38bdf8"});
+  if(p2Max>0)rows.push({label:"Phần II • Đúng/Sai bậc thang",got:Number(ps.part2||0),max:p2Max,color:"#f59e0b"});
+  if(p3Max>0)rows.push({label:"Phần III • Trả lời ngắn",got:Number(ps.part3||0),max:p3Max,color:"#10b981"});
+  if(p4Max>0)rows.push({label:"Phần IV • Tự luận tự chấm",got:Number(ps.part4||0),max:p4Max,color:"#a78bfa"});
+  if(!rows.length)return;
+
+  var p2Lost=Math.max(0,p2Max-Number(ps.part2||0));
+  var html='<div class="wl-wbd-head">'
+    +'<span class="wl-wbd-title">Phân rã Điểm theo Trọng số '+(isHcmue?"Chuẩn ĐGNL Chuyên biệt HCMUE (Phần II chiếm 50%)":"Cấu trúc Đề thi")+'</span>'
+    +(p2Lost>0.01?'<span class="wl-wbd-warn">Rơi '+p2Lost.toFixed(2)+' đ ở Phần II Đúng/Sai</span>':'<span class="wl-wbd-ok">Giữ trọn điểm Phần II</span>')
+    +'</div><div class="wl-wbd-grid">';
+  rows.forEach(function(r){
+    var pct=r.max>0?Math.min(100,Math.round((r.got/r.max)*100)):0;
+    html+='<div class="wl-wbd-item">'
+      +'<div class="wl-wbd-row"><span>'+App.escapeHtml(r.label)+'</span><strong>'+r.got.toFixed(2)+' / '+r.max.toFixed(2)+' đ ('+pct+'%)</strong></div>'
+      +'<div class="wl-wbd-bar"><div class="wl-wbd-fill" style="width:'+pct+'%;background:'+r.color+'"></div></div>'
+      +'</div>';
+  });
+  html+='</div>';
+
+  var card=document.createElement("div");
+  card.id="wl-weight-bd-card";
+  card.className="wl-weight-bd-card";
+  card.innerHTML=html;
+
+  var target=resView.querySelector(".result-summary-card")||resView.firstChild;
+  if(target&&target.parentNode){
+    target.parentNode.insertBefore(card,target.nextSibling);
+  }
+}
+
+var PDL11_SVGS={
+  "pdl11-p1-10":'<div class="wl-svg-wrap"><svg class="geo-svg" viewBox="0 0 250 155" width="235" height="145"><polygon points="65,120 145,120 205,92 125,92" fill="rgba(56,189,248,0.08)" stroke="currentColor" stroke-width="1.5"/><line x1="65" y1="120" x2="205" y2="92" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3"/><line x1="65" y1="22" x2="65" y2="120" stroke="#f59e0b" stroke-width="1.8"/><line x1="65" y1="22" x2="145" y2="120" stroke="currentColor" stroke-width="1.4"/><line x1="65" y1="22" x2="205" y2="92" stroke="#38bdf8" stroke-width="1.8"/><line x1="65" y1="22" x2="125" y2="92" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3,3"/><text x="58" y="16" fill="#f59e0b" font-size="11" font-weight="bold">S</text><text x="50" y="128" fill="currentColor" font-size="10.5" font-weight="bold">A</text><text x="148" y="130" fill="currentColor" font-size="10.5" font-weight="bold">B</text><text x="210" y="96" fill="#38bdf8" font-size="10.5" font-weight="bold">C (60°)</text><text x="122" y="86" fill="currentColor" font-size="10">D</text></svg></div>',
+  "pdl11-p2-2":'<div class="wl-svg-wrap"><svg class="geo-svg" viewBox="0 0 260 160" width="242" height="150"><polygon points="60,126 150,126 210,96 120,96" fill="rgba(16,185,129,0.08)" stroke="currentColor" stroke-width="1.5"/><line x1="60" y1="126" x2="210" y2="96" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4,3"/><line x1="150" y1="126" x2="120" y2="96" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4,3"/><line x1="60" y1="22" x2="60" y2="126" stroke="#f59e0b" stroke-width="1.8"/><line x1="60" y1="22" x2="135" y2="111" stroke="#38bdf8" stroke-width="1.8"/><line x1="60" y1="22" x2="150" y2="126" stroke="currentColor" stroke-width="1.4"/><line x1="60" y1="22" x2="210" y2="96" stroke="currentColor" stroke-width="1.4"/><circle cx="135" cy="111" r="3.2" fill="#38bdf8"/><text x="54" y="16" fill="#f59e0b" font-size="11" font-weight="bold">S</text><text x="45" y="132" fill="currentColor" font-size="10.5" font-weight="bold">A</text><text x="153" y="136" fill="currentColor" font-size="10.5" font-weight="bold">B</text><text x="215" y="99" fill="currentColor" font-size="10.5" font-weight="bold">C</text><text x="115" y="90" fill="currentColor" font-size="10.5" font-weight="bold">D</text><text x="140" y="114" fill="#38bdf8" font-size="10" font-weight="bold">O (60°)</text></svg></div>',
+  "pdl11-p3-3":'<div class="wl-svg-wrap"><svg class="geo-svg" viewBox="0 0 250 165" width="235" height="154"><polygon points="65,128 185,128 135,148" fill="rgba(56,189,248,0.08)" stroke="currentColor" stroke-width="1.5"/><polygon points="65,42 185,42 135,62" fill="rgba(56,189,248,0.08)" stroke="currentColor" stroke-width="1.5"/><line x1="65" y1="42" x2="65" y2="128" stroke="#f59e0b" stroke-width="1.8"/><line x1="185" y1="42" x2="185" y2="128" stroke="currentColor" stroke-width="1.5"/><line x1="135" y1="62" x2="135" y2="148" stroke="currentColor" stroke-width="1.5"/><line x1="65" y1="128" x2="160" y2="138" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3,2"/><line x1="65" y1="42" x2="160" y2="138" stroke="#38bdf8" stroke-width="1.7"/><circle cx="160" cy="138" r="3" fill="#10b981"/><text x="45" y="44" fill="#f59e0b" font-size="10.5" font-weight="bold">A\'</text><text x="48" y="132" fill="currentColor" font-size="10.5" font-weight="bold">A</text><text x="190" y="132" fill="currentColor" font-size="10.5" font-weight="bold">B</text><text x="132" y="160" fill="currentColor" font-size="10.5" font-weight="bold">C</text><text x="166" y="144" fill="#10b981" font-size="10" font-weight="bold">M</text></svg></div>'
+};
+
+function injectPdl11Svgs(){
+  var ex=App.state&&App.state.currentExam;
+  if(!ex||ex.id!=="toan-11-ck-phan-dang-luu-hung-vuong-tphcm-2026")return;
+  Object.keys(PDL11_SVGS).forEach(function(qid){
+    var card=document.querySelector('[data-qid="'+qid+'"]')||document.getElementById("q-"+qid);
+    if(!card)return;
+    var qContent=card.querySelector(".question-content");
+    if(!qContent||qContent.querySelector(".geo-svg"))return;
+    var div=document.createElement("div");div.innerHTML=PDL11_SVGS[qid];qContent.appendChild(div.firstChild);
+  });
+}
+
+App.registerHook("afterRenderHome",function(){setTimeout(injectPassageDrillButton,180);});
+App.registerHook("afterRenderExam",function(){setTimeout(injectPdl11Svgs,140);});
+App.registerHook("afterRenderResult",function(){setTimeout(function(){injectPdl11Svgs();injectWeightedScoreBreakdown();},150);});
+document.addEventListener("DOMContentLoaded",function(){setTimeout(injectPassageDrillButton,400);});
+if(document.readyState!=="loading"){setTimeout(injectPassageDrillButton,240);}
+})(window.WebluyenthiApp);
+} catch (wlErr) { console.warn("[Webluyenthi Patch Error: patch-v6-6-passage-weightbd-pdl11-js]", wlErr); }
+
+/* === patch-v6-7-coord-ev-nd12-js (v6.7) — Nút Gợi ý gắn trục Oxyz giải nhanh (30s) cho câu hình chóp/lăng trụ cổ điển, Thẻ phân tích Chiến thuật Kỳ vọng Điểm Phần II Đúng/Sai và hình vẽ SVG cho Đề 12 Toán 12 Nguyễn Du – Phú Nhuận – Nguyễn Hữu Huân === */
+try {
+(function(App){
+if(!App||window.__wl_patch_v67_loaded)return;
+window.__wl_patch_v67_loaded=true;
+
+function detectCoordSetup(txt){
+  var s=String(txt||"");
+  if(/Oxyz|tọa độ/i.test(s))return "";
+  if(!/hình chóp|lăng trụ|tứ diện|chóp cụt/i.test(s))return "";
+  if(/hình vuông|hình chữ nhật/i.test(s)&&/SA[^.,;]{0,10}perp|SA vuông góc/i.test(s)){
+    return "Gắn hệ trục Oxyz với gốc A(0;0;0), tia AB ≡ Ox, tia AD ≡ Oy, tia AS ≡ Oz. Khi đó B(a;0;0), D(0;b;0), C(a;b;0), S(0;0;h); mọi khoảng cách và góc nhị diện tính ngay bằng tích có hướng!";
+  }
+  if(/lăng trụ đứng/i.test(s)&&/tam giác đều/i.test(s)){
+    return "Gắn hệ trục Oxyz với gốc O(0;0;0) tại trung điểm M của BC: tia MC ≡ Ox, tia MA ≡ Oy, đường thẳng qua M song song AA' là Oz. Khi đó B(-a/2;0;0), C(a/2;0;0), A(0;a√3/2;0), A'(0;a√3/2;h).";
+  }
+  if(/hình thoi/i.test(s)&&/SA[^.,;]{0,10}perp|SA vuông góc/i.test(s)){
+    return "Gắn hệ trục Oxyz với gốc A(0;0;0) (hoặc giao điểm hai đường chéo O): nếu góc BAD = 60° cạnh a thì AC = a√3, BD = a; đặt tâm O(0;0;0), OC ≡ Ox, OD ≡ Oy để tọa độ các đỉnh đối xứng đẹp.";
+  }
+  if(/tam giác vuông/i.test(s)&&/SA[^.,;]{0,10}perp|SA vuông góc/i.test(s)){
+    return "Gắn hệ trục Oxyz tại đỉnh góc vuông của đáy (A hoặc B), hai cạnh góc vuông trùng với Ox, Oy và đường cao hình chóp song song với trục Oz.";
+  }
+  return "Mẹo tọa độ hóa 30s: Chọn gốc O tại chân đường cao của hình chóp/lăng trụ, hai trục Ox, Oy nằm trong mặt đáy vuông góc với nhau và trục Oz trùng với đường cao.";
+}
+
+function injectCoordHelpers(){
+  var ex=App.state&&App.state.currentExam;
+  if(!ex||!ex.questions)return;
+  var qMap={};
+  [["part1","p1"],["part2","p2"],["part3","p3"],["part4","p4"]].forEach(function(pair){
+    (ex.questions[pair[0]]||[]).forEach(function(q){if(q&&q.id)qMap[q.id]=q;});
+  });
+
+  var cards=document.querySelectorAll("#questions-container .question-card");
+  cards.forEach(function(card){
+    if(card.querySelector(".wl-coord-helper-wrap"))return;
+    var qid=card.getAttribute("data-qid")||(card.id?card.id.replace(/^q-/,""):"");
+    var qObj=qMap[qid];
+    if(!qObj)return;
+    var tip=detectCoordSetup(qObj.content);
+    if(!tip)return;
+
+    var wrap=document.createElement("div");
+    wrap.className="wl-coord-helper-wrap";
+    wrap.innerHTML='<button type="button" class="wl-coord-helper-btn">Gợi ý gắn trục Oxyz giải nhanh (30s)</button>'
+      +'<div class="wl-coord-helper-box hidden"><strong>Hệ trục Oxyz tối ưu:</strong> '+App.escapeHtml(tip)+'</div>';
+    var btn=wrap.querySelector(".wl-coord-helper-btn"),box=wrap.querySelector(".wl-coord-helper-box");
+    btn.addEventListener("click",function(){
+      var hide=box.classList.toggle("hidden");
+      btn.textContent=hide?"Gợi ý gắn trục Oxyz giải nhanh (30s)":"Ẩn gợi ý gắn trục Oxyz";
+    });
+    card.appendChild(wrap);
+  });
+}
+
+function injectPart2EvStrategyCard(){
+  var resView=document.getElementById("view-result");
+  if(!resView||resView.classList.contains("hidden")||document.getElementById("wl-ev-strategy-card"))return;
+  var ex=App.state&&App.state.currentExam;
+  var lastRes=App.state&&App.state.lastResult;
+  if(!ex||!ex.questions||!lastRes)return;
+  var p2List=ex.questions.part2||[];
+  if(!p2List.length)return;
+
+  var ansMap=(App.state&&App.state.answers&&App.state.answers.part2)||{};
+  var c4=0,c3=0,c2=0,c10=0;
+  p2List.forEach(function(q){
+    var corr=String(q.correctAnswer||"T,T,T,F").split(",");
+    var user=ansMap[q.id]||{};
+    var hit=0;
+    for(var i=0;i<4;i++){
+      var uVal=user[i];
+      var cVal=(String(corr[i]||"").trim().toUpperCase()==="T"||String(corr[i]||"").trim().toUpperCase()==="Đ");
+      if(typeof uVal==="boolean"&&uVal===cVal)hit++;
+    }
+    if(hit===4)c4++;
+    else if(hit===3)c3++;
+    else if(hit===2)c2++;
+    else c10++;
+  });
+
+  var jumpPotential=(c3*0.5)+(c2*0.25);
+  var html='<div class="wl-ev-head">'
+    +'<span class="wl-ev-title">Phân tích Bậc thang Phần II Đúng/Sai (0,1 • 0,25 • 0,5 • 1,0 đ)</span>'
+    +'<span class="wl-ev-badge">Tiềm năng bật điểm: +'+jumpPotential.toFixed(2)+' đ</span>'
+    +'</div>'
+    +'<div class="wl-ev-pills">'
+    +'<span class="wl-ev-pill ok">Đúng 4/4 ý (1,0đ): <b>'+c4+' câu</b></span>'
+    +'<span class="wl-ev-pill near">Đúng 3/4 ý (0,5đ • sát nút +0,5đ): <b>'+c3+' câu</b></span>'
+    +'<span class="wl-ev-pill mid">Đúng 2/4 ý (0,25đ): <b>'+c2+' câu</b></span>'
+    +'<span class="wl-ev-pill low">Đúng 0–1 ý (0–0,1đ): <b>'+c10+' câu</b></span>'
+    +'</div>'
+    +'<div class="wl-ev-note">Chiến thuật kỳ vọng toán học (EV): Ở các câu đã chắc chắn đúng 3/4 ý (0,50 đ), nếu phân vân 50/50 ở ý thứ 4 thì kỳ vọng điểm là 0,5×1,0 + 0,5×0,5 = <b>0,75 đ</b> (lời bình quân +0,25 đ/câu). Hãy tập trung rà lại '+c3+' câu đúng 3/4 ý bên dưới để lấy trọn +'+((c3*0.5).toFixed(2))+' đ!</div>';
+
+  var card=document.createElement("div");
+  card.id="wl-ev-strategy-card";
+  card.className="wl-ev-strategy-card";
+  card.innerHTML=html;
+
+  var anchor=document.getElementById("wl-weight-bd-card")||resView.querySelector(".result-summary-card")||resView.firstChild;
+  if(anchor&&anchor.parentNode){
+    anchor.parentNode.insertBefore(card,anchor.nextSibling);
+  }
+}
+
+var ND12_SVGS={
+  "nd12-p2-4":'<div class="wl-svg-wrap"><svg class="geo-svg" viewBox="0 0 260 165" width="242" height="154"><circle cx="130" cy="78" r="46" fill="rgba(56,189,248,0.1)" stroke="currentColor" stroke-width="1.6"/><polygon points="35,104 205,104 235,84 65,84" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="1.4"/><ellipse cx="130" cy="94" rx="36" ry="9" fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="1.7"/><line x1="130" y1="78" x2="130" y2="94" stroke="#f59e0b" stroke-width="1.7"/><line x1="130" y1="94" x2="166" y2="94" stroke="#10b981" stroke-width="1.7"/><circle cx="130" cy="78" r="3.2" fill="#f59e0b"/><circle cx="130" cy="94" r="2.8" fill="#10b981"/><text x="136" y="75" fill="#f59e0b" font-size="10.5" font-weight="bold">I(1;2;2), R=3</text><text x="138" y="108" fill="#10b981" font-size="10" font-weight="bold">r = √5</text><text x="210" y="99" fill="#10b981" font-size="10" font-weight="bold">(P): d=2</text></svg></div>',
+  "nd12-p3-3":'<div class="wl-svg-wrap"><svg class="geo-svg" viewBox="0 0 260 160" width="242" height="150"><line x1="25" y1="135" x2="235" y2="135" stroke="currentColor" stroke-width="1.6"/><path d="M 50 135 Q 130 -15 210 135" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="2"/><rect x="84" y="55" width="92" height="80" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.7"/><line x1="130" y1="135" x2="130" y2="25" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3,3"/><text x="135" y="38" fill="#f59e0b" font-size="10.5" font-weight="bold">h = 8 m</text><text x="98" y="100" fill="#38bdf8" font-size="10.5" font-weight="bold">Kính S_max</text><text x="45" y="149" fill="currentColor" font-size="10">-4 m</text><text x="200" y="149" fill="currentColor" font-size="10">4 m</text></svg></div>',
+  "nd12-p3-6":'<div class="wl-svg-wrap"><svg class="geo-svg" viewBox="0 0 265 155" width="246" height="145"><circle cx="82" cy="82" r="36" fill="rgba(56,189,248,0.1)" stroke="currentColor" stroke-width="1.6"/><line x1="82" y1="82" x2="205" y2="82" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4,3"/><circle cx="82" cy="82" r="3.2" fill="#38bdf8"/><circle cx="118" cy="82" r="3.8" fill="#f59e0b"/><circle cx="205" cy="82" r="3.8" fill="#10b981"/><text x="52" y="72" fill="#38bdf8" font-size="10.5" font-weight="bold">I(1;2;3), R=2</text><text x="112" y="100" fill="#f59e0b" font-size="10" font-weight="bold">M_0 (MK_min=3)</text><text x="182" y="68" fill="#10b981" font-size="10.5" font-weight="bold">K(4;6;3)</text><text x="136" y="76" fill="#10b981" font-size="9.5">IK = 5</text></svg></div>'
+};
+
+function injectNd12Svgs(){
+  var ex=App.state&&App.state.currentExam;
+  if(!ex||ex.id!=="toan-12-thi-thu-nguyen-du-phu-nhuan-nhh-tphcm-2026")return;
+  Object.keys(ND12_SVGS).forEach(function(qid){
+    var card=document.getElementById("q-"+qid);
+    if(!card)return;
+    var qContent=card.querySelector(".question-content");
+    if(!qContent||qContent.querySelector(".geo-svg"))return;
+    var div=document.createElement("div");div.innerHTML=ND12_SVGS[qid];qContent.appendChild(div.firstChild);
+  });
+}
+
+App.registerHook("afterRenderExam",function(){setTimeout(function(){injectNd12Svgs();injectCoordHelpers();},140);});
+App.registerHook("afterRenderResult",function(){setTimeout(function(){injectNd12Svgs();injectPart2EvStrategyCard();},160);});
+})(window.WebluyenthiApp);
+} catch (wlErr) { console.warn("[Webluyenthi Patch Error: patch-v6-7-coord-ev-nd12-js]", wlErr); }

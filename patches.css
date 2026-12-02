@@ -1,4 +1,4 @@
-/* Auto-synced from Google Sheets (AppCode >= v4.2) — 49 patches */
+/* Auto-synced from Google Sheets (AppCode >= v4.2) — 53 patches */
 /* === patch-v4-2-keyboard-shortcuts-css (v4.2) — Giao diện thanh chỉ dẫn Phím tắt bàn phím làm bài nhanh (1-4 / A-D / J / K / F), viền đánh dấu câu đang chọn & thẻ Gợi ý công thức Toán theo ngữ cảnh câu hỏi (tự ẩn khi vào chế độ Đi thi) === */
 .wl-kbd-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 13px;margin:0 0 12px;border-radius:8px;background:var(--bg-elevated,#1f2229);border:1px solid var(--border,#272a33);font-size:.77rem;color:var(--text-secondary,#9ca3af)} .wl-kbd-key{display:inline-block;padding:1px 6px;margin:0 2px;border-radius:4px;background:var(--bg-card,#181a1f);border:1px solid var(--border-light,#343844);color:var(--text-primary,#f3f4f6);font-family:var(--font-mono,monospace);font-size:.73rem;font-weight:700} .question-card.wl-active-qcard{border-color:var(--primary,#2563eb)!important;box-shadow:0 0 0 2px rgba(37,99,235,.18)!important} .wl-ctx-fbtn{padding:4px 10px;border-radius:6px;font-size:.75rem;font-weight:600;background:transparent;color:var(--primary,#2563eb);border:1px solid rgba(37,99,235,.32);cursor:pointer;margin-left:6px} .wl-ctx-fbtn:hover{background:rgba(37,99,235,.1)} .wl-ctx-fbox{margin-top:8px;padding:10px 12px;border-radius:7px;background:rgba(37,99,235,.06);border-left:3px solid var(--primary,#2563eb);font-size:.82rem;color:var(--text-primary,#f3f4f6);line-height:1.55} body.wl-strict-exam-mode .wl-ctx-fbtn,body.wl-strict-exam-mode .wl-ctx-fbox{display:none!important}
 
@@ -160,3 +160,48 @@ body.light-mode .wl-first-hint-btn{background:rgba(16,185,129,0.08);color:#04785
 body.light-mode .wl-first-hint-btn:hover{background:#059669;color:#fff;}
 .wl-first-hint-box{margin-top:6px;padding:7px 10px;border-radius:6px;font-size:12px;line-height:1.45;background:rgba(16,185,129,0.08);border-left:3px solid #10b981;color:#d1fae5;}
 body.light-mode .wl-first-hint-box{background:#ecfdf5;color:#065f46;border-left-color:#059669;}
+
+/* === patch-v6-6-passage-weightbd-pdl11-css (v6.6) — Giao diện nút Luyện Ngữ cảnh & Thực tế (10 câu) ở cột trái và Bảng Phân rã Điểm theo Trọng số từng phần ở màn hình kết quả === */
+.wl-ts-passage-btn{width:100%;margin-bottom:6px;padding:7px 10px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid rgba(167,139,250,0.45);background:rgba(167,139,250,0.12);color:#c4b5fd;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.wl-ts-passage-btn:hover{background:#7c3aed;color:#fff;border-color:#7c3aed;}
+body.light-mode .wl-ts-passage-btn{background:rgba(124,58,237,0.08);color:#6d28d9;border-color:rgba(124,58,237,0.3);}
+body.light-mode .wl-ts-passage-btn:hover{background:#7c3aed;color:#fff;}
+.wl-weight-bd-card{margin:14px 0;padding:13px 16px;border-radius:10px;border:1px solid rgba(148,163,184,0.22);background:rgba(15,23,42,0.58);}
+body.light-mode .wl-weight-bd-card{background:#f8fafc;border-color:#cbd5e1;}
+.wl-wbd-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.wl-wbd-title{font-size:13px;font-weight:700;color:#e2e8f0;}
+body.light-mode .wl-wbd-title{color:#0f172a;}
+.wl-wbd-warn{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.35);}
+body.light-mode .wl-wbd-warn{background:#fef3c7;color:#b45309;border-color:#f59e0b;}
+.wl-wbd-ok{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.35);}
+body.light-mode .wl-wbd-ok{background:#d1fae5;color:#047857;border-color:#10b981;}
+.wl-wbd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;}
+.wl-wbd-item{padding:8px 10px;border-radius:8px;background:rgba(30,41,59,0.55);border:1px solid rgba(148,163,184,0.15);}
+body.light-mode .wl-wbd-item{background:#fff;border-color:#e2e8f0;}
+.wl-wbd-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;color:#cbd5e1;}
+body.light-mode .wl-wbd-row{color:#334155;}
+.wl-wbd-bar{height:6px;border-radius:999px;background:rgba(148,163,184,0.2);overflow:hidden;}
+.wl-wbd-fill{height:100%;border-radius:999px;transition:width 0.3s;}
+
+/* === patch-v6-7-coord-ev-nd12-css (v6.7) — Giao diện nút Gợi ý gắn trục Oxyz giải nhanh (30s) cho câu hình chóp/lăng trụ và Thẻ phân tích Chiến thuật Kỳ vọng Điểm Phần II Đúng/Sai ở màn hình kết quả === */
+.wl-coord-helper-wrap{margin-top:8px;padding-top:6px;border-top:1px dashed rgba(56,189,248,0.22);}
+.wl-coord-helper-btn{padding:4px 10px;border-radius:6px;font-size:11.5px;font-weight:600;cursor:pointer;border:1px solid rgba(56,189,248,0.38);background:rgba(56,189,248,0.1);color:#38bdf8;transition:all 0.15s;}
+.wl-coord-helper-btn:hover{background:#0284c7;color:#fff;}
+body.light-mode .wl-coord-helper-btn{background:rgba(2,132,199,0.08);color:#0369a1;border-color:rgba(2,132,199,0.3);}
+body.light-mode .wl-coord-helper-btn:hover{background:#0284c7;color:#fff;}
+.wl-coord-helper-box{margin-top:6px;padding:7px 10px;border-radius:6px;font-size:12px;line-height:1.45;background:rgba(56,189,248,0.08);border-left:3px solid #38bdf8;color:#e0f2fe;}
+body.light-mode .wl-coord-helper-box{background:#f0f9ff;color:#0c4a6e;border-left-color:#0284c7;}
+.wl-ev-strategy-card{margin:12px 0;padding:13px 16px;border-radius:10px;border:1px solid rgba(245,158,11,0.28);background:rgba(15,23,42,0.58);}
+body.light-mode .wl-ev-strategy-card{background:#fffbeb;border-color:#fde68a;}
+.wl-ev-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+.wl-ev-title{font-size:13px;font-weight:700;color:#fde68a;}
+body.light-mode .wl-ev-title{color:#92400e;}
+.wl-ev-badge{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.35);}
+body.light-mode .wl-ev-badge{background:#d1fae5;color:#047857;border-color:#10b981;}
+.wl-ev-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+.wl-ev-pill{font-size:11.5px;padding:4px 9px;border-radius:6px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.2);color:#cbd5e1;}
+body.light-mode .wl-ev-pill{background:#fff;border-color:#e2e8f0;color:#334155;}
+.wl-ev-pill.near{border-color:rgba(245,158,11,0.45);color:#fbbf24;}
+body.light-mode .wl-ev-pill.near{color:#b45309;border-color:#f59e0b;}
+.wl-ev-note{font-size:11.5px;line-height:1.45;color:#94a3b8;}
+body.light-mode .wl-ev-note{color:#475569;}
