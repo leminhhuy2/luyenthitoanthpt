@@ -1,4 +1,4 @@
-/* Auto-synced from Google Sheets (AppCode >= v4.2) — 45 patches */
+/* Auto-synced from Google Sheets (AppCode >= v4.2) — 49 patches */
 /* === patch-v4-2-keyboard-shortcuts-css (v4.2) — Giao diện thanh chỉ dẫn Phím tắt bàn phím làm bài nhanh (1-4 / A-D / J / K / F), viền đánh dấu câu đang chọn & thẻ Gợi ý công thức Toán theo ngữ cảnh câu hỏi (tự ẩn khi vào chế độ Đi thi) === */
 .wl-kbd-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 13px;margin:0 0 12px;border-radius:8px;background:var(--bg-elevated,#1f2229);border:1px solid var(--border,#272a33);font-size:.77rem;color:var(--text-secondary,#9ca3af)} .wl-kbd-key{display:inline-block;padding:1px 6px;margin:0 2px;border-radius:4px;background:var(--bg-card,#181a1f);border:1px solid var(--border-light,#343844);color:var(--text-primary,#f3f4f6);font-family:var(--font-mono,monospace);font-size:.73rem;font-weight:700} .question-card.wl-active-qcard{border-color:var(--primary,#2563eb)!important;box-shadow:0 0 0 2px rgba(37,99,235,.18)!important} .wl-ctx-fbtn{padding:4px 10px;border-radius:6px;font-size:.75rem;font-weight:600;background:transparent;color:var(--primary,#2563eb);border:1px solid rgba(37,99,235,.32);cursor:pointer;margin-left:6px} .wl-ctx-fbtn:hover{background:rgba(37,99,235,.1)} .wl-ctx-fbox{margin-top:8px;padding:10px 12px;border-radius:7px;background:rgba(37,99,235,.06);border-left:3px solid var(--primary,#2563eb);font-size:.82rem;color:var(--text-primary,#f3f4f6);line-height:1.55} body.wl-strict-exam-mode .wl-ctx-fbtn,body.wl-strict-exam-mode .wl-ctx-fbox{display:none!important}
 
@@ -142,3 +142,21 @@ body.wl-focus-mode .exam-layout{max-width:960px;margin:0 auto}
 .wl-ts-tf-btn{width:100%;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.38);color:#f59e0b;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
 .wl-ts-tf-btn:hover{background:#d97706;color:#fff}
 .wl-time-bench{display:inline-flex;align-items:center;margin-left:8px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:600;background:rgba(148,163,184,0.1);color:var(--text-muted,#94a3b8);border:1px solid var(--border-color,#2b3547)}
+
+/* === patch-v6-4-sa-sprint-trapguard-mc12-css (v6.4) — Giao diện nút Luyện Trả lời ngắn (10 câu) ở cột trái và dải nhắc bẫy dấu / chuẩn làm tròn ngay dưới đề bài === */
+.wl-ts-sa-btn{width:100%;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.38);color:#38bdf8;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.wl-ts-sa-btn:hover{background:#0284c7;color:#fff}
+.wl-trap-guard{margin-top:8px;padding:6px 10px;border-radius:7px;background:rgba(245,158,11,0.1);border:1px dashed rgba(245,158,11,0.4);color:#fbbf24;font-size:11.8px;font-weight:600;line-height:1.4}
+
+/* === patch-v6-5-oxyz-hcmue-firsthint-css (v6.5) — Giao diện nút Luyện sâu Oxyz kiểu HCMUE (12 câu) ở cột trái và nút Gợi ý bước đầu tiên (First-Step Unblocker) dưới câu hỏi Phần III === */
+.wl-ts-oxyz-hcmue-btn{width:100%;margin-bottom:6px;padding:7px 10px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.12);color:#38bdf8;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.wl-ts-oxyz-hcmue-btn:hover{background:#0284c7;color:#fff;border-color:#0284c7;}
+body.light-mode .wl-ts-oxyz-hcmue-btn{background:rgba(2,132,199,0.08);color:#0369a1;border-color:rgba(2,132,199,0.3);}
+body.light-mode .wl-ts-oxyz-hcmue-btn:hover{background:#0284c7;color:#fff;}
+.wl-first-hint-wrap{margin-top:8px;padding-top:6px;border-top:1px dashed rgba(148,163,184,0.2);}
+.wl-first-hint-btn{padding:4px 10px;border-radius:6px;font-size:11.5px;font-weight:600;cursor:pointer;border:1px solid rgba(16,185,129,0.38);background:rgba(16,185,129,0.1);color:#34d399;transition:all 0.15s;}
+.wl-first-hint-btn:hover{background:#10b981;color:#fff;}
+body.light-mode .wl-first-hint-btn{background:rgba(16,185,129,0.08);color:#047857;border-color:rgba(16,185,129,0.32);}
+body.light-mode .wl-first-hint-btn:hover{background:#059669;color:#fff;}
+.wl-first-hint-box{margin-top:6px;padding:7px 10px;border-radius:6px;font-size:12px;line-height:1.45;background:rgba(16,185,129,0.08);border-left:3px solid #10b981;color:#d1fae5;}
+body.light-mode .wl-first-hint-box{background:#ecfdf5;color:#065f46;border-left-color:#059669;}
